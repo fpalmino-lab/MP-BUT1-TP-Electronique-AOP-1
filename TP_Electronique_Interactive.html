@@ -36,6 +36,10 @@ button{cursor:pointer}
 nav{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:14px}
 .hl nav{padding:0}
 nav button{min-height:44px;padding:6px 12px;border:2px solid var(--ink);background:none;border-radius:6px;font-weight:600;font-size:16px}
+/* le parcours du TP, isolé des autres pages */
+.menus{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.nav1{padding-right:14px!important;border-right:3px solid var(--ink)}
+.nav1 button{min-height:56px;padding:6px 20px;border-width:3px;border-radius:8px;font-size:21px;font-weight:700;background:var(--sheet)}
 nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .link{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 2px;font-size:15px}
 .c1{color:var(--c1)}.c2{color:var(--c2)}.c3{color:var(--c3)}
@@ -60,7 +64,6 @@ svg .body{fill:var(--sheet)}
 .dash{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:7 6}
 .sch .mutt{fill:var(--mut)}
 .tag circle{fill:var(--ink)}.sch .tag text{fill:var(--sheet);font-weight:600;font-size:17px}
-#mode-explore .tag{display:none}
 .short{color:var(--mut);font-size:15px;margin:4px 0 0}
 .schem-sticky{position:sticky;top:12px;z-index:5}
 .tn{margin:0 0 8px}.tbl-wrap+.tn,.tbl-wrap+div>.tn{margin-top:10px}
@@ -153,6 +156,7 @@ footer.sign{max-width:1272px;margin:auto;color:var(--mut);font-size:14px;text-al
 @media(max-width:820px){.stage,.spec{grid-template-columns:minmax(0,1fr)}
  .schem-sticky{top:0;box-shadow:0 6px 14px rgba(0,0,0,.3);padding-block:4px 8px}.schem-sticky .sch{max-height:32vh}.schem-sticky .short{display:none}.schem-sticky .hd h2{font-size:18px}.schem-sticky .link{font-size:14px;min-height:38px}}
 @media(max-width:820px) and (max-height:560px){.schem-sticky{position:static}}
+@media(max-width:900px){.menus,.nav1{width:100%}.nav1{padding-right:0!important;border:0}.nav1 button{flex:1}}
 @media(max-width:639px){.pan,.cards,.mlist{grid-template-columns:minmax(0,1fr)}.stepbar{gap:4px}.stepbar button{flex-direction:column;gap:2px;font-size:14px;padding:6px 1px}
  .spec table{font-size:14px}article .eq{font-size:15px}article{padding-inline:10px;gap:2px 8px}}
 @page{margin:12mm}
@@ -182,20 +186,23 @@ footer.sign{max-width:1272px;margin:auto;color:var(--mut);font-size:14px;text-al
 <body>
 <header class="top"><div class="w">
  <div class="hl"><div><h1>TP Ampli. Op. interactif</h1><p class="sub">Mesures Physiques, Université de Franche-Comté</p></div>
-  <nav id="modes" aria-label="Pages"><button data-m="parcours" aria-pressed="true">Parcours TP2</button><button data-m="explore" aria-pressed="false">Exploration libre avec AOP</button><button data-doc="montages" aria-pressed="false">Principaux montages</button><button data-doc="tl081" aria-pressed="false">Brochage et TL081</button></nav></div>
+  <div class="menus" id="modes"><nav class="nav1" aria-label="Parcours guidé"><button data-m="parcours" aria-pressed="true">Parcours TP2</button></nav>
+   <nav aria-label="Autres pages"><button data-m="explore" aria-pressed="false">Exploration libre avec AOP</button><button data-doc="montages" aria-pressed="false">Principaux montages</button><button data-doc="tl081" aria-pressed="false">Brochage et TL081</button></nav></div></div>
 </div></header>
 <main>
 <div id="mode-parcours"></div>
 <div id="mode-explore" hidden>
  <div class="band"><div class="w">
-  <nav id="cat-tabs" aria-label="Famille de circuits"><button data-cat="aop">Montages à AOP</button><button data-cat="passive">Filtres passifs</button></nav>
+  <nav id="cat-tabs" aria-label="Famille de circuits"><button data-cat="comp">Comparateurs et trigger</button><button data-cat="ampli">Suiveur et amplificateurs</button><button data-cat="opamp">Intégrateur et dérivateur</button><button data-cat="passive">Filtres passifs</button></nav>
   <div class="stage even">
    <section class="sheet"><div class="hd"><select class="big" id="circuit-sel" aria-label="Circuit"></select><button class="link" data-sym></button></div>
     <svg class="sch" id="schem-cv" viewBox="28 0 550 345" role="img" aria-label="Schéma du circuit"></svg></section>
    <section class="scope" aria-label="Oscilloscope"><canvas id="osc-cv" width="800" height="400"></canvas>
     <div class="chs">
      <span class="ch">Temps<button class="kn" onclick="stepTDiv(-1)" aria-label="Diminuer la base de temps">◄</button><span class="vv" id="tdiv-val"></span><button class="kn" onclick="stepTDiv(1)" aria-label="Augmenter la base de temps">►</button></span>
-     <span class="ch">Voies<button class="kn" onclick="stepVDiv(-1)" aria-label="Diminuer le calibre">◄</button><span class="vv" id="vdiv-val"></span><button class="kn" onclick="stepVDiv(1)" aria-label="Augmenter le calibre">►</button></span>
+     <span class="ch c1">CH1<button class="kn" onclick="stepV1Div(-1)" aria-label="Diminuer le calibre de CH1">◄</button><span class="vv" id="vdiv1-val"></span><button class="kn" onclick="stepV1Div(1)" aria-label="Augmenter le calibre de CH1">►</button></span>
+     <span class="ch c3">CH2<button class="kn" onclick="stepVDiv(-1)" aria-label="Diminuer le calibre de CH2">◄</button><span class="vv" id="vdiv-val"></span><button class="kn" onclick="stepVDiv(1)" aria-label="Augmenter le calibre de CH2">►</button></span>
+     <button class="kn" id="xy-btn" onclick="toggleXY()" aria-label="Mode XY">XY</button>
      <button class="kn" onclick="autoScale()">Auto</button></div>
     <div class="measures" id="measures"></div></section>
   </div></div></div>
@@ -207,7 +214,7 @@ footer.sign{max-width:1272px;margin:auto;color:var(--mut);font-size:14px;text-al
   <section><h2>Circuit</h2><div id="comp-controls"></div></section>
   <section id="rel"><h2>Relation</h2><div class="formula" id="formula-display"></div><div class="box" id="circuit-info"></div></section>
  </div>
- <div class="w bode"><section class="scope"><h2>Diagramme de Bode</h2><canvas id="bode-cv" width="800" height="440"></canvas></section></div>
+ <div class="w bode" id="bode"><section class="scope"><h2>Diagramme de Bode</h2><canvas id="bode-cv" width="800" height="440"></canvas></section></div>
 </div>
 <div id="doc-montages" hidden><div class="soft"><div class="w"><h2>Principaux montages</h2><div id="fiche"></div>
  <p class="note">Le sommateur de cette fiche est inverseur. Celui du TP2 est non inverseur : <a href="#tp2-sommateur">voir le montage IV</a>.</p>
@@ -244,15 +251,34 @@ function eng(v,u){var a=Math.abs(v);if(a<1e-15)return '0 '+u;
   for(var i=0;i<p.length;i++)if(a>=p[i][0]*0.9995||i===p.length-1)return virg(String(+(v/p[i][0]).toPrecision(3)))+'\u00a0'+p[i][1]+u}
 function virg(s){return String(s).replace(/(\d)\.(\d)/g,'$1,$2')}
 function fR(r){return eng(r,'Ω')}
+function moins(s){return String(s).replace(/(^|[^\w)])-(?=\d)/g,'$1−')}
+function fV(v){return moins(v.toFixed(2).replace('.',','))+' V'}
 function fC(c){return eng(c,'F')}
 function fL(l){return eng(l,'H')}
 function fF(f){return eng(f,'Hz')}
 function fT(t){return eng(t,'s')}
 var PI=Math.PI,TAU=2*PI;
 
-/* ============ CIRCUIT DEFINITIONS ============ */
-var CIRCUITS = [
-  /* ---- PASSIVE FILTERS ---- */
+/* ============ CIRCUITS ============
+   Comparateurs et trigger (saturation) : s vaut +Vsat ou −Vsat.
+   seuils(c) donne [seuil bas, seuil haut] sur e ; inv = true si e arrive sur E−. */
+var VSAT=13.5,SLEW=16e6; // TL081 sous ±15 V : sortie max. 13,5 V, vitesse de balayage 16 V/µs
+function cE(d){return{id:'E',name:'E',min:0,max:10,def:d,unit:'V',fmt:fV}}
+function cR1(){return{id:'R1',name:'R₁',min:100,max:1e4,def:1000,unit:'Ω',fmt:fR,log:1}}
+function cR2(){return{id:'R2',name:'R₂ (boîte à décades)',min:1000,max:1e4,def:3000,unit:'Ω',fmt:fR,log:1}}
+function un(E){return function(c){var x=E===undefined?c.E:E;return[x,x]}}
+function deux(E){return function(c){var x=E===undefined?c.E:E,k=c.R1/(c.R1+c.R2);return[x*(1-k)-VSAT*k,x*(1-k)+VSAT*k]}}
+function infoDeux(c){var t=this.seuils(c);return'Vb1 = '+t[0].toFixed(2)+' V ; Vb2 = '+t[1].toFixed(2)+' V ; écart entre les seuils = '+(t[1]-t[0]).toFixed(2)+' V'}
+var F_TRIG='Vb1 = E × R₂/(R₁ + R₂) − Vsat × R₁/(R₁ + R₂)<br>Vb2 = E × R₂/(R₁ + R₂) + Vsat × R₁/(R₁ + R₂)';
+var F_COMP='ε = E − e<br>s = +Vsat si e < E<br>s = −Vsat si e > E';
+var F_BO='ε = e<br>s = +Vsat si ε > 0<br>s = −Vsat si ε < 0';
+var CIRCUITS=[
+  /* ---- exploration libre ---- */
+  {id:'x-bo',name:'Boucle ouverte',cat:'comp',formula:F_BO,comps:[],seuils:un(0),inv:false,info:function(){return'Seuil de basculement : 0 V'},schem:'bo',gbf:{f:60,a:5,w:1}},
+  {id:'x-inv',name:'Comparateur, e sur E−',cat:'comp',formula:F_COMP,comps:[cE(2)],seuils:un(),inv:true,info:function(c){return'Seuil de basculement : '+c.E.toFixed(2)+' V'},schem:'comp',gbf:{f:60,a:5,w:1}},
+  {id:'x-noninv',name:'Comparateur, e sur E+',cat:'comp',formula:'ε = e − E<br>s = +Vsat si e > E<br>s = −Vsat si e < E',comps:[cE(2)],seuils:un(),inv:false,info:function(c){return'Seuil de basculement : '+c.E.toFixed(2)+' V'},schem:'compn',gbf:{f:60,a:5,w:1}},
+  {id:'x-trig',name:'Trigger de Schmitt, E réglable',cat:'comp',formula:F_TRIG,comps:[cE(0),cR1(),cR2()],seuils:deux(),inv:true,info:infoDeux,schem:'trig',gbf:{f:1000,a:10,w:1}},
+  /* repris du TP2 : régime linéaire et filtres */
   {id:'rc-lp',name:'RC Passe-bas',cat:'passive',
    formula:'H(jω) = 1 / (1 + jRCω)',
    comps:[{id:'R',name:'R',min:100,max:1e5,def:1000,unit:'Ω',fmt:fR,log:1},
@@ -287,15 +313,14 @@ var CIRCUITS = [
    info:function(c){var f0=1/(TAU*Math.sqrt(c.L*c.C)),Q=Math.sqrt(c.L/c.C)/c.R;return'f₀ = '+fF(f0)+'  Q = '+Q.toFixed(2)},
    schem:'rlc-notch'},
 
-  /* ---- TP2 (guide étudiant) ---- */
-  {id:'tp2-suiv',name:'I.1 Suiveur',xname:'Suiveur',cat:'aop',hash:'tp2-suiveur',
+    {id:'l-suiv',name:'Suiveur',cat:'ampli',
    formula:'s = e   (V+ = V−, gain 1)',
    comps:[],
    H:function(){return[1,0]},
    info:function(){return'Gain = 1 (0 dB), s(t) en phase avec e(t)'},
    vsat:13.5,schem:'suiv',gbf:{f:60,a:2,w:1}},
 
-  {id:'tp2-m1',name:'I.2 Montage 1 : GBF sur Rc (sans suiveur)',xname:'GBF chargé par Rc, sans suiveur',cat:'aop',hash:'tp2-montage-1',
+  {id:'l-m1',name:'GBF chargé par Rc, sans suiveur',cat:'ampli',
    formula:'s = e₀ × Rc / (Rc + Rg)   (CH1 = e₀ à vide)',
    comps:[{id:'Rg',name:'Rg (GBF)',min:10,max:1000,def:50,unit:'Ω',fmt:fR,log:1},
           {id:'Rc',name:'Rc',min:10,max:1e4,def:100,unit:'Ω',fmt:fR,log:1}],
@@ -303,7 +328,7 @@ var CIRCUITS = [
    info:function(c){return'Diviseur : s/e₀ = '+(c.Rc/(c.Rc+c.Rg)).toFixed(3)+' ; chute dans Rg = '+(S.ampl*c.Rg/(c.Rc+c.Rg)).toFixed(2)+' V'},
    schem:'m1',gbf:{f:60,a:2,w:1}},
 
-  {id:'tp2-m2',name:'I.2 Montage 2 : suiveur entre GBF et Rc',xname:'Suiveur entre GBF et Rc',cat:'aop',hash:'tp2-montage-2',
+  {id:'l-m2',name:'Suiveur entre GBF et Rc',cat:'ampli',
    formula:'s = e₀   (le GBF ne débite pas, l\'AOp fournit le courant)',
    comps:[{id:'Rg',name:'Rg (GBF)',min:10,max:1000,def:50,unit:'Ω',fmt:fR,log:1},
           {id:'Rc',name:'Rc',min:10,max:1e4,def:100,unit:'Ω',fmt:fR,log:1}],
@@ -311,7 +336,7 @@ var CIRCUITS = [
    info:function(c){var i=S.ampl/c.Rc*1000;return'Courant crête dans Rc = '+i.toFixed(1)+' mA, fourni par l\'AOp'+(i>20?' (proche ou au-delà du maximum du TL081)':'')},
    vsat:13.5,schem:'m2',gbf:{f:60,a:2,w:1}},
 
-  {id:'tp2-inv',name:'II Inverseur',xname:'Inverseur',cat:'aop',hash:'tp2-inverseur',
+  {id:'l-inv',name:'Inverseur',cat:'ampli',
    formula:'s = −(R₂/R₁) × e',
    comps:[{id:'R1',name:'R₁',min:100,max:1e5,def:4700,unit:'Ω',fmt:fR,log:1},
           {id:'R2',name:'R₂ (boîte à décades)',min:100,max:1e6,def:47000,unit:'Ω',fmt:fR,log:1}],
@@ -319,7 +344,7 @@ var CIRCUITS = [
    info:function(c){var g=c.R2/c.R1;return'Gain = −'+g.toFixed(2)+' ('+(20*Math.log10(g)).toFixed(1)+' dB) ; saturation pour ê > '+(13.5/g).toFixed(2)+' V'},
    vsat:13.5,schem:'inv2',gbf:{f:100,a:0.5,w:0}},
 
-  {id:'tp2-noninv',name:'III Non inverseur',xname:'Non inverseur',cat:'aop',hash:'tp2-non-inverseur',
+  {id:'l-noninv',name:'Non inverseur',cat:'ampli',
    formula:'s = (1 + R₂/R₁) × e',
    comps:[{id:'R1',name:'R₁',min:100,max:1e5,def:4700,unit:'Ω',fmt:fR,log:1},
           {id:'R2',name:'R₂ (boîte à décades)',min:100,max:1e6,def:47000,unit:'Ω',fmt:fR,log:1}],
@@ -327,7 +352,7 @@ var CIRCUITS = [
    info:function(c){var g=1+c.R2/c.R1;return'Gain = '+g.toFixed(2)+' ('+(20*Math.log10(g)).toFixed(1)+' dB) ; saturation pour ê > '+(13.5/g).toFixed(2)+' V'},
    vsat:13.5,schem:'noninv2',gbf:{f:100,a:0.5,w:0}},
 
-  {id:'tp2-somm',name:'IV Sommateur non inverseur',xname:'Sommateur non inverseur',cat:'aop',hash:'tp2-sommateur',
+  {id:'l-somm',name:'Sommateur non inverseur',cat:'ampli',
    formula:'s = (1 + R₄/R₃) × (R₂·V₁ + R₁·V₂)/(R₁ + R₂)  → V₁ + V₂ si R₁=R₂ et R₃=R₄',
    comps:[{id:'R1',name:'R₁',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
           {id:'R2',name:'R₂',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
@@ -339,8 +364,18 @@ var CIRCUITS = [
    info:function(c){return'V₁ = e(t) du GBF ; valeur moyenne de s = '+((1+c.R4/c.R3)*c.R1/(c.R1+c.R2)*c.V2).toFixed(2)+' V'},
    vsat:13.5,schem:'somm',gbf:{f:100,a:1,w:0}},
 
-  /* ---- OP-AMP ---- */
-  {id:'integ',name:'Intégrateur',cat:'aop',
+    {id:'l-somminv',name:'Sommateur inverseur',cat:'ampli',
+   formula:'s = −R × (V₁/R₁ + V₂/R₂)',
+   comps:[{id:'R1',name:'R₁',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
+          {id:'R2',name:'R₂',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
+          {id:'R',name:'R',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
+          {id:'V2',name:'V₂ (continue)',min:-5,max:5,def:2,unit:'V',fmt:function(v){return v.toFixed(2)+' V'},log:0}],
+   H:function(c){return[-c.R/c.R1,0]},
+   dcOut:function(c){return -c.R/c.R2*c.V2},
+   info:function(c){return'V₁ = e(t) du GBF ; valeur moyenne de s = '+(-c.R/c.R2*c.V2).toFixed(2)+' V'},
+   vsat:13.5,schem:'sommateur',gbf:{f:100,a:1,w:0}},
+
+  {id:'integ',name:'Intégrateur',cat:'opamp',
    formula:'H(jω) = −1 / (jR₁Cω)',
    comps:[{id:'R1',name:'R₁',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
           {id:'C',name:'C',min:1e-9,max:1e-6,def:10e-9,unit:'F',fmt:fC,log:1}],
@@ -348,7 +383,7 @@ var CIRCUITS = [
    info:function(c){return'fc (gain=1) = '+fF(1/(TAU*c.R1*c.C))},
    vsat:13,schem:'integ'},
 
-  {id:'diff',name:'Dérivateur',cat:'aop',
+  {id:'diff',name:'Dérivateur',cat:'opamp',
    formula:'H(jω) = −jR₂Cω',
    comps:[{id:'R2',name:'R₂',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
           {id:'C',name:'C',min:1e-9,max:1e-6,def:10e-9,unit:'F',fmt:fC,log:1}],
@@ -356,9 +391,40 @@ var CIRCUITS = [
    info:function(c){return'fc (gain=1) = '+fF(1/(TAU*c.R2*c.C))},
    vsat:13,schem:'diff'}
 ];
+/* ---- montages du parcours guidé ---- */
+/* mêmes circuits que l'exploration (x), avec le nom de l'énoncé */
+[['tp2-suiv','l-suiv','I.1 Suiveur','tp2-suiveur'],
+ ['tp2-m1','l-m1','I.2 Montage 1 : GBF sur Rc (sans suiveur)','tp2-montage-1'],
+ ['tp2-m2','l-m2','I.2 Montage 2 : suiveur entre GBF et Rc','tp2-montage-2'],
+ ['tp2-inv','l-inv','II Inverseur','tp2-inverseur'],
+ ['tp2-noninv','l-noninv','III Non inverseur','tp2-non-inverseur'],
+ ['tp2-somm','l-somm','IV Sommateur non inverseur','tp2-sommateur']].forEach(function(m){
+  var c=CIRCUITS.filter(function(k){return k.id===m[1]})[0];CIRCUITS.push(Object.assign({},c,{id:m[0],x:m[1],name:m[2],hash:m[3],cat:'tp2'}))});
+
+
+
+/* Circuits repris du TP2 : même calcul que dans le TP2 (série de Fourier et fonction de transfert H) */
+function periodeLin(cir,comps,g){
+  var N=1000,ve=[],vs=[],hs=[],nH=g.w===0?1:31,w=TAU*g.f,k,n;
+  for(k=0;k<nH;k++){var nn=2*k+1,h=cir.H(comps,nn*w);
+    hs.push({n:nn,a:g.w===0?g.a:g.w===1?8*g.a/(nn*nn*PI*PI)*(k%2===0?1:-1):4*g.a/(nn*PI),m:Math.sqrt(h[0]*h[0]+h[1]*h[1]),p:Math.atan2(h[1],h[0])})}
+  var dc=cir.dcOut?cir.dcOut(comps):0;
+  for(n=0;n<N;n++){var x=0,y=0,t=TAU*n/N;
+    for(k=0;k<nH;k++){var q=hs[k];x+=q.a*Math.sin(q.n*t);y+=q.a*q.m*Math.sin(q.n*t+q.p)}
+    y+=dc;if(cir.vsat)y=Math.max(-cir.vsat,Math.min(cir.vsat,y));ve.push(x);vs.push(y)}
+  return{ve:ve,vs:vs,N:N}}
+/* Une période en régime établi. Les premières périodes sont jouées à blanc. */
+function periode(cir,comps,g){
+  if(cir.H)return periodeLin(cir,comps,g);
+  var N=2000,ve=[],vs=[],th=cir.seuils(comps),pas=SLEW/(g.f*N),but=VSAT,s=VSAT,n;
+  for(n=0;n<N;n++){var p=n/N;ve.push(g.a*(g.w===0?Math.sin(TAU*p):g.w===1?(p<.25?4*p:p<.75?2-4*p:4*p-4):(p<.5?1:-1)))}
+  for(var k=0;k<4;k++)for(n=0;n<N;n++){
+    if(ve[n]>th[1])but=cir.inv?-VSAT:VSAT;else if(ve[n]<th[0])but=cir.inv?VSAT:-VSAT;
+    s+=Math.max(-pas,Math.min(pas,but-s));vs[n]=s}
+  return{ve:ve,vs:vs,N:N}}
 
 /* ============ STATE ============ */
-var S={ci:CIRCUITS.findIndex(function(c){return c.cat==='aop'}),freq:1000,ampl:2,wave:0,
+var S={ci:cidOf('x-bo'),freq:1000,ampl:2,wave:0,
   tDivs:[0.00001,0.00002,0.00005,0.0001,0.0002,0.0005,0.001,0.002,0.005,0.01,0.02,0.05],
   vDivs:[0.1,0.2,0.5,1,2,5,10,20],
   tdi:6,vdi:4,vdi1:4,xy:false,comps:{}};
@@ -385,15 +451,24 @@ const Cv=(k,x,y,v)=>`<rect class="body" style="stroke:none" x="${x-16}" y="${y-6
 const Lh=(x,y,v)=>`<rect class="body" style="stroke:none" x="${x-32}" y="${y-10}" width="64" height="14"/><path class="wire" d="M${x-32} ${y}a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0"/>`+txt(x,y-20,lab('L',v));
 const Lv=(x,y,v)=>`<rect class="body" style="stroke:none" x="${x-4}" y="${y-32}" width="14" height="64"/><path class="wire" d="M${x} ${y-32}a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16"/>`+txt(x+24,y+7,lab('L',v),'start');
 const src=(x,y,v)=>`<circle class="body" cx="${x}" cy="${y}" r="17"/><path class="wire" d="M${x} ${y+17}V${y-17}M${x-27} ${y+16}V${y-16}m-5 8l5-8 5 8"/>`+txt(x+24,y+7,lab('V_ref',v),'start');
+const bat=(x,y,v)=>`<rect class="body" style="stroke:none" x="${x-18}" y="${y-5}" width="36" height="10"/><path class="wire" d="M${x-20} ${y-5}h40"/><path class="wire" style="stroke-width:5" d="M${x-10} ${y+5}h20"/>`+txt(x+28,y+7,lab('E',v),'start');
 const amp=top=>(iec?`<rect class="body" x="300" y="128" width="92" height="104"/><path class="wire" d="M338 139l13 8-13 8z"/>`+txt(373,155,'∞'):`<path class="body" d="M300 120L392 180L300 240Z"/>`)+txt(314,162,top)+txt(314,212,top=='+'?'−':'+');
 const arrow=(x,y,c,l)=>`<g class="${c}"><circle cx="${x}" cy="${y}" r="5" fill="currentColor"/><path class="wire" d="M${x} 312V${y+14}m-6 11l6-11 6 11"/>${txt(x+10,(y+330)/2,sv(l),'start')}</g>`+gnd(x,316);
-const ve=()=>arrow(60,155,'c1','v_e'),out=()=>w('392 180','522 180')+arrow(522,180,'c3','v_s');
+let nv=0;const N=x=>nv?'v_'+x:x;
+const ve=()=>arrow(60,155,'c1',N('e')),out=()=>w('392 180','522 180')+arrow(522,180,'c3',N('s'));
 const fbTop=y=>w('440 180',`440 ${y}`,`250 ${y}`,'250 155')+dot(440,180)+dot(250,155);
 const plusG=()=>w('300 205','276 205','276 250')+gnd(276,250);
 const tag=(x,y,n)=>`<g class="tag"><circle cx="${x}" cy="${y}" r="13"/>${txt(x,y+6,n)}</g>`;
 const gbf=(x,y,v,top,rx,bx,by,bw,bh)=>`<rect class="dash" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6"/>`+txt(bx+10,by+24,'GBF','start','mutt')+w(`${x} 306`,`${x} ${top}`,`${rx} ${top}`)+gnd(x,306)+
  `<circle class="body" cx="${x}" cy="${y}" r="22"/><path class="wire" d="M${x-12} ${y}l6-9 12 18 6-9"/><g class="c1">${txt(x+30,y+7,sv('e_0'),'start')}</g>`+Rh('R_g',rx,top,v);
+const eps=(b,h)=>`<path class="wire" d="M282 ${b}V${h}m-5 ${h<b?9:-9}l5 ${h<b?-9:9} 5 ${h<b?9:-9}"/>`+txt(272,187,'ε','end');
+const comp=(v,top)=>w('60 155','300 155')+w('300 205','240 205','240 316')+gnd(240,316)+bat(240,266,v)+out()+ve()+amp(top);
+const trg=(v,src)=>w('60 155','300 155')+w('300 205','262 205','262 252')+w('440 180','440 252','130 252','130 316')+dot(262,252)+dot(440,180)+gnd(130,316)+(src?bat(130,288,v):txt(150,300,'E = 0 V','start'))+out()+ve()+Rh('R_1',197,252,v)+Rh('R_2',350,252,v,32)+txt(269,232,'v+','start')+amp('−');
 const D={
+/* comparateurs et trigger : exploration libre */
+bo:v=>w('60 155','300 155')+w('300 205','262 205','262 250')+gnd(262,250)+out()+ve()+amp('+')+eps(199,162),
+comp:v=>comp(v,'−')+eps(162,199),compn:v=>comp(v,'+')+eps(199,162),trig:v=>trg(v,1),
+
 /* fiche « Principaux montages » */
 suiveur:v=>w('60 155','300 155')+w('300 205','270 205','270 262','440 262','440 180')+dot(440,180)+w('480 180','480 316')+dot(480,180)+gnd(480,316)+out()+ve()+Rh('R_g',165,155,v)+Rv('R_u',480,288,v)+amp('+'),
 inverseur:v=>w('60 155','300 155')+fbTop(65)+plusG()+out()+ve()+Rh('R_1',160,155,v)+Rh('R_2',345,65,v)+amp('−'),
@@ -406,7 +481,7 @@ comparateur1:v=>w('60 155','300 155')+w('300 205','240 205','240 316')+gnd(240,3
 comparateur2:v=>w('60 155','300 155')+w('300 205','262 205','262 252')+w('440 180','440 252','130 252','130 316')+dot(262,252)+dot(440,180)+gnd(130,316)+out()+ve()+Rh('R_1',197,252,v,-17)+Rh('R_2',350,252,v,32)+src(130,290,v)+amp('−'),
 /* montages du TP2, avec les numéros de nœuds de l'étape Câbler */
 suiv:v=>w('60 155','300 155')+w('300 205','270 205','270 262','440 262','440 180')+dot(440,180)+out()+ve()+amp('+')+tag(170,132,1)+tag(475,157,2)+tag(96,326,3),
-m1:v=>gbf(105,215,v,95,200,46,34,236,306)+w('200 95','522 95')+Rh('R_g',200,95,v)+w('400 95','400 316')+dot(400,95)+gnd(400,316)+Rv('R_c',400,205,v)+arrow(522,95,'c3','v_s')+tag(330,72,1)+tag(434,326,2),
+m1:v=>gbf(105,215,v,95,200,46,34,236,306)+w('200 95','522 95')+Rh('R_g',200,95,v)+w('400 95','400 316')+dot(400,95)+gnd(400,316)+Rv('R_c',400,205,v)+arrow(522,95,'c3',N('s'))+tag(330,72,1)+tag(434,326,2),
 m2:v=>gbf(84,232,v,155,158,38,92,190,248)+w('158 155','300 155')+Rh('R_g',158,155,v)+w('300 205','270 205','270 262','440 262','440 180')+dot(440,180)+w('480 180','480 316')+dot(480,180)+gnd(480,316)+out()+Rv('R_c',480,290,v)+amp('+')+tag(258,132,1)+tag(462,157,2)+tag(446,328,3),
 inv2:v=>D.inverseur(v)+tag(66,130,1)+tag(228,180,2)+tag(475,157,3)+tag(312,266,4),
 noninv2:v=>D.noninverseur(v)+tag(170,132,1)+tag(236,230,2)+tag(475,157,3)+tag(296,328,4),
@@ -414,23 +489,23 @@ somm:v=>w('60 90','250 90','250 155')+w('115 155','300 155')+dot(250,155)+w('300
 /* exploration libre */
 integ:v=>w('60 155','300 155')+fbTop(65)+plusG()+out()+ve()+Rh('R_1',160,155,v)+Ch(345,65,v)+amp('−'),
 diff:v=>w('60 155','300 155')+fbTop(65)+plusG()+out()+ve()+Ch(160,155,v)+Rh('R_2',345,65,v)+amp('−'),
-'rc-lp':v=>w('60 110','522 110')+w('380 110','380 316')+dot(380,110)+gnd(380,316)+arrow(60,110,'c1','v_e')+arrow(522,110,'c3','v_s')+Rh('R',220,110,v)+Cv('C',380,215,v),
-'rc-hp':v=>w('60 110','522 110')+w('380 110','380 316')+dot(380,110)+gnd(380,316)+arrow(60,110,'c1','v_e')+arrow(522,110,'c3','v_s')+Ch(220,110,v)+Rv('R',380,215,v,false),
-'rlc-bp':v=>w('60 110','522 110')+w('400 110','400 316')+dot(400,110)+gnd(400,316)+arrow(60,110,'c1','v_e')+arrow(522,110,'c3','v_s')+Lh(165,110,v)+Ch(300,110,v)+Rv('R',400,215,v),
-'rlc-notch':v=>w('60 110','522 110')+w('370 110','370 316')+dot(370,110)+gnd(370,316)+arrow(60,110,'c1','v_e')+arrow(522,110,'c3','v_s')+Rh('R',215,110,v)+Lv(370,170,v)+Cv('C',370,260,v)};
-const svg=(id,v)=>D[id](v);
+'rc-lp':v=>w('60 110','522 110')+w('380 110','380 316')+dot(380,110)+gnd(380,316)+arrow(60,110,'c1',N('e'))+arrow(522,110,'c3',N('s'))+Rh('R',220,110,v)+Cv('C',380,215,v),
+'rc-hp':v=>w('60 110','522 110')+w('380 110','380 316')+dot(380,110)+gnd(380,316)+arrow(60,110,'c1',N('e'))+arrow(522,110,'c3',N('s'))+Ch(220,110,v)+Rv('R',380,215,v,false),
+'rlc-bp':v=>w('60 110','522 110')+w('400 110','400 316')+dot(400,110)+gnd(400,316)+arrow(60,110,'c1',N('e'))+arrow(522,110,'c3',N('s'))+Lh(165,110,v)+Ch(300,110,v)+Rv('R',400,215,v),
+'rlc-notch':v=>w('60 110','522 110')+w('370 110','370 316')+dot(370,110)+gnd(370,316)+arrow(60,110,'c1',N('e'))+arrow(522,110,'c3',N('s'))+Rh('R',215,110,v)+Lv(370,170,v)+Cv('C',370,260,v)};
+const svg=(id,v,ancien)=>{nv=ancien?1:0;return D[id](v)};
 /* calcul des petites courbes de la fiche */
 const base={w:'sin',E:2,f:1000,Vsat:13};
 const M={
 suiveur:{t:'Suiveur',go:'#tp2-suiveur',d:{...base,E:4},rel:h('v_s = v_e'),use:'Adapter les impédances : la source n’est pas chargée, la charge est bien alimentée.',f:e=>e},
 inverseur:{t:'Inverseur',go:'#tp2-inverseur',d:base,rel:h('v_s = −')+fr(h('R_2'),h('R_1'))+h('v_e'),use:'Amplifier ou atténuer en inversant le signe. Impédance d’entrée : R_1.',f:e=>-3.3*e},
 noninverseur:{t:'Non inverseur',go:'#tp2-non-inverseur',d:base,rel:h('v_s = ( 1 + ')+fr(h('R_2'),h('R_1'))+h(') v_e'),use:'Amplifier sans charger la source : impédance d’entrée très grande.',f:e=>3.2*e},
-sommateur:{t:'Sommateur inverseur',d:{...base,w2:'tri',E2:1,f2:5000},rel:h('v_s = − R (')+fr(h('v_1'),h('R_1'))+'+'+fr(h('v_2'),h('R_2'))+')',use:'Mélanger des signaux, ajouter une composante continue, réaliser un convertisseur numérique-analogique.',f:(e,x)=>-2.2*(e+x)},
+sommateur:{t:'Sommateur inverseur',go:'#exploration',ex:'l-somminv',d:{...base,w2:'tri',E2:1,f2:5000},rel:h('v_s = − R (')+fr(h('v_1'),h('R_1'))+'+'+fr(h('v_2'),h('R_2'))+')',use:'Mélanger des signaux, ajouter une composante continue, réaliser un convertisseur numérique-analogique.',f:(e,x)=>-2.2*(e+x)},
 integrateur:{t:'Intégrateur',go:'#exploration',ex:'integ',d:{...base,w:'carre'},rel:h('v_s = −')+fr('1','RC')+h('∫ v_e dt'),use:'Transformer un carré en triangle, filtrer, produire des rampes.'},
 derivateur:{t:'Dérivateur',go:'#exploration',ex:'diff',d:{...base,w:'tri'},rel:h('v_s = − RC ')+fr('d<span class="c1">v<sub>e</sub></span>','dt'),use:'Transformer un triangle en carré, détecter des fronts.'},
-boucleouverte:{t:'Sans contre-réaction',d:{...base,E:1},rel:h('v_s = A_d (v_+ − v_−)'),use:'Comprendre pourquoi il faut une contre-réaction ; c’est le principe du comparateur.',f:e=>1e5*e},
-comparateur1:{t:'Comparateur 1 seuil',d:{...base,E:5},rel:h('v_e > V_ref : v_s = +V_sat'),use:'Détecter le passage d’une tension par un seuil, mettre en forme un signal.',f:e=>e>2?13:-13},
-comparateur2:{t:'Comparateur 2 seuils',d:{...base,E:6},rel:'V<sub>H</sub>, V<sub>B</sub> = '+fr(h('R_2 V_ref ± R_1 V_sat'),h('R_1 + R_2')),use:'Comparer un signal bruité sans rebonds (trigger de Schmitt), réaliser un oscillateur.'}};
+boucleouverte:{t:'Sans contre-réaction',go:'#exploration',ex:'x-bo',d:{...base,E:1},rel:h('v_s = A_d (v_+ − v_−)'),use:'Comprendre pourquoi il faut une contre-réaction ; c’est le principe du comparateur.',f:e=>1e5*e},
+comparateur1:{t:'Comparateur 1 seuil',go:'#exploration',ex:'x-noninv',d:{...base,E:5},rel:h('v_e > V_ref : v_s = +V_sat'),use:'Détecter le passage d’une tension par un seuil, mettre en forme un signal.',f:e=>e>2?13:-13},
+comparateur2:{t:'Comparateur 2 seuils',go:'#exploration',ex:'x-trig',d:{...base,E:6},rel:'V<sub>H</sub>, V<sub>B</sub> = '+fr(h('R_2 V_ref ± R_1 V_sat'),h('R_1 + R_2')),use:'Comparer un signal bruité sans rebonds (trigger de Schmitt), réaliser un oscillateur.'}};
 const wave=(k,E,f,t)=>{let p=t*f;p=p-Math.floor(p+1e-9);if(p<0)p=0;return E*(k=='sin'?Math.sin(PI2*p):k=='carre'?(p<.5-1e-9?1:-1):p<.25?4*p:p<.75?2-4*p:4*p-4)};
 const clamp=(x,m)=>Math.max(-m,Math.min(m,x));
 function sim(c){const m=M[c],s=m.d,N=500,dt=2/s.f/N,a=[],b=[],o=[];let u=0,st=13;
@@ -445,7 +520,7 @@ function sim(c){const m=M[c],s=m.d,N=500,dt=2/s.f/N,a=[],b=[],o=[];let u=0,st=13
 const mini=c=>{const d=sim(c),mx=a=>Math.max(...a.map(Math.abs)),k=Math.max(mx(d.a),mx(d.o));
  const pl=(a,q,wd)=>`<path d="M${a.map((v,i)=>(i*.48).toFixed(1)+' '+(50-v/k*42).toFixed(1)).join('L')}" fill="none" stroke="var(--${q})" stroke-width="${wd}"/>`;
  return `<svg class="mini" viewBox="0 0 240 100" aria-hidden="true"><path d="M0 50H240" stroke="var(--rule)"/>${pl(d.a,'c1',3)}${c=='sommateur'?pl(d.b,'c2',1.6):''}${pl(d.o,'c3',2.4)}</svg>`};
-const fiche=()=>{const card=c=>{const m=M[c];return `<article><h3>${m.go?`<a href="${m.go}"${m.ex?` data-ex="${m.ex}"`:''}>${m.t}</a>`:m.t}</h3><svg class="sch" viewBox="28 -12 550 357" aria-hidden="true">${D[c](null)}</svg><div><div class="eq">${m.rel}</div>${mini(c)}</div><p>${h(m.use)}</p></article>`};
+const fiche=()=>{nv=1;const card=c=>{const m=M[c];return `<article><h3>${m.go?`<a href="${m.go}"${m.ex?` data-ex="${m.ex}"`:''}>${m.t}</a>`:m.t}</h3><svg class="sch" viewBox="28 -12 550 357" aria-hidden="true">${D[c](null)}</svg><div><div class="eq">${m.rel}</div>${mini(c)}</div><p>${h(m.use)}</p></article>`};
  const g=(t,d,l)=>`<h3 class="grp">${t}</h3><p>${h(d)}</p><div class="cards">${l.map(card).join('')}</div>`,k=Object.keys(M);
  return g('Avec contre-réaction','La sortie est reliée à l’entrée −. Tant que |v_s| < V_sat, l’ampli op est linéaire et v_+ = v_−.',k.slice(0,6))+
  g('Sans contre-réaction, ou avec réaction positive','Rien ne relie la sortie à l’entrée −. La sortie sature : v_s = +V_sat si v_+ > v_−, v_s = −V_sat si v_+ < v_−.',k.slice(6))};
@@ -461,7 +536,8 @@ return{svg,fiche,pins,dip,specs,iec:x=>{if(x!==undefined)iec=x;return iec}}})();
 
 /* valeurs affichées sur le schéma : R1 devient R_1, etc. */
 function schemVals(cir,comps){var v={};cir.comps.forEach(function(cp){v[cp.id.replace(/^([RV])(.+)$/,'$1_$2')]=virg(cp.fmt(comps[cp.id]))});return v}
-function drawSchem(el,cir){el.innerHTML=AOP.svg(cir.schem,schemVals(cir,S.comps))}
+function drawSchem(el,cir){el.setAttribute('viewBox',cir.H?'28 0 550 345':'28 95 550 250');el.innerHTML=AOP.svg(cir.schem,schemVals(cir,S.comps),cir.cat==='tp2');
+  if(!cir.x)el.querySelectorAll('.tag').forEach(function(t){t.remove()})} // numéros de nœuds : parcours guidé seulement
 function symLabel(){document.querySelectorAll('[data-sym]').forEach(function(b){b.textContent=AOP.iec()?'Symbole triangle':'Symbole rectangle'})}
 
 /* ============ OSCILLOSCOPE ============ */
@@ -471,110 +547,137 @@ function drawOsc(cvId,measId){
   var cw=cv.clientWidth;cv.width=cw*dpr;cv.height=(cw*0.58)*dpr;
   var W=cv.width/dpr,H=cv.height/dpr;
   ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle='#0f1b1d';ctx.fillRect(0,0,W,H);
 
-  // Background
-  ctx.fillStyle='#0f1b1d';
-  ctx.fillRect(0,0,W,H);
+  var xy=S.xy,mx=54,my=26,gw=W-mx-(xy?16:54),gh=H-my-26;
+  var tDiv=S.tDivs[S.tdi],vDiv=S.vDivs[S.vdi],vDiv1=S.vDivs[S.vdi1];
+  var fv=function(v){return moins(Math.abs(v-Math.round(v))<1e-9?v.toFixed(0):v.toFixed(1).replace('.',','))+' V'};
+  var nDivX=10,nDivY=8,i,n;
 
-  var par=(typeof P!=='undefined'&&P.mode==='parcours'),xy=par&&S.xy;
-  var mx=54,my=26,gw=W-mx-(par&&!xy?54:16),gh=H-my-26;
-  var tDiv=S.tDivs[S.tdi],vDiv=S.vDivs[S.vdi],vDiv1=par?S.vDivs[S.vdi1]:vDiv;
-  var fv=function(v){return (Math.abs(v-Math.round(v))<1e-9?v.toFixed(0):v.toFixed(1).replace('.',','))+' V'};
-  var nDivX=10,nDivY=8;
-
-  // Grid
+  // Grille
   ctx.strokeStyle='#35494b';ctx.lineWidth=1;
-  for(var i=0;i<=nDivX;i++){var x=mx+i*gw/nDivX;ctx.beginPath();ctx.moveTo(x,my);ctx.lineTo(x,my+gh);ctx.stroke()}
-  for(var i=0;i<=nDivY;i++){var y=my+i*gh/nDivY;ctx.beginPath();ctx.moveTo(mx,y);ctx.lineTo(mx+gw,y);ctx.stroke()}
-  // Center lines
+  for(i=0;i<=nDivX;i++){var gx=mx+i*gw/nDivX;ctx.beginPath();ctx.moveTo(gx,my);ctx.lineTo(gx,my+gh);ctx.stroke()}
+  for(i=0;i<=nDivY;i++){var gy=my+i*gh/nDivY;ctx.beginPath();ctx.moveTo(mx,gy);ctx.lineTo(mx+gw,gy);ctx.stroke()}
+  // Axes centraux
   ctx.strokeStyle='#7d9294';ctx.lineWidth=1.2;
   var cy=my+gh/2;ctx.beginPath();ctx.moveTo(mx,cy);ctx.lineTo(mx+gw,cy);ctx.stroke();
   var cxm=mx+gw/2;ctx.beginPath();ctx.moveTo(cxm,my);ctx.lineTo(cxm,my+gh);ctx.stroke();
-  ctx.lineWidth=1;ctx.beginPath();for(var i=1;i<nDivX*5;i++){ctx.moveTo(mx+i*gw/nDivX/5,cy-4);ctx.lineTo(mx+i*gw/nDivX/5,cy+4)}
-  for(var i=1;i<nDivY*5;i++){ctx.moveTo(cxm-4,my+i*gh/nDivY/5);ctx.lineTo(cxm+4,my+i*gh/nDivY/5)}ctx.stroke();
+  ctx.lineWidth=1;ctx.beginPath();for(i=1;i<nDivX*5;i++){ctx.moveTo(mx+i*gw/nDivX/5,cy-4);ctx.lineTo(mx+i*gw/nDivX/5,cy+4)}
+  for(i=1;i<nDivY*5;i++){ctx.moveTo(cxm-4,my+i*gh/nDivY/5);ctx.lineTo(cxm+4,my+i*gh/nDivY/5)}ctx.stroke();
 
-  // Axis labels
+  // Graduations
   ctx.fillStyle='#b9bbb8';ctx.font='500 13px Barlow,sans-serif';ctx.textAlign='center';ctx.textBaseline='top';
-  if(xy){ctx.fillStyle='#ff8370';for(var i=1;i<nDivX;i+=2)ctx.fillText(fv((i-nDivX/2)*vDiv1),mx+i*gw/nDivX,my+gh+4)}
-  else for(var i=0;i<=nDivX;i+=2){ctx.fillText(fT(i*tDiv),mx+i*gw/nDivX,my+gh+4)}
-  ctx.textAlign='right';ctx.textBaseline='middle';
-  if(!par){for(var i=0;i<=nDivY;i++){var v=(nDivY/2-i)*vDiv;ctx.fillText(fv(v),mx-5,my+i*gh/nDivY)}}
-  else{ctx.fillStyle=xy?'#6fb6ff':'#ff8370';
-    for(var i=0;i<=nDivY;i++)ctx.fillText(fv((nDivY/2-i)*(xy?vDiv:vDiv1)),mx-5,my+i*gh/nDivY);
-    if(!xy){ctx.fillStyle='#6fb6ff';ctx.textAlign='left';for(var i=0;i<=nDivY;i++)ctx.fillText(fv((nDivY/2-i)*vDiv),mx+gw+5,my+i*gh/nDivY)}}
+  if(xy){ctx.fillStyle='#ff8370';for(i=1;i<nDivX;i+=2)ctx.fillText(fv((i-nDivX/2)*vDiv1),mx+i*gw/nDivX,my+gh+4)}
+  else for(i=0;i<=nDivX;i+=2)ctx.fillText(fT(i*tDiv),mx+i*gw/nDivX,my+gh+4);
+  ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle=xy?'#6fb6ff':'#ff8370';
+  for(i=0;i<=nDivY;i++)ctx.fillText(fv((nDivY/2-i)*(xy?vDiv:vDiv1)),mx-5,my+i*gh/nDivY);
+  if(!xy){ctx.fillStyle='#6fb6ff';ctx.textAlign='left';for(i=0;i<=nDivY;i++)ctx.fillText(fv((nDivY/2-i)*vDiv),mx+gw+5,my+i*gh/nDivY)}
 
-  // Compute signals
-  var cir=curCircuit(),w=TAU*S.freq,totalT=nDivX*tDiv,N=1000;
-  var ve=[],vs=[];
-  for(var n=0;n<N;n++){
-    var t=n*totalT/N;
-    var vIn=0,vOut=0;
-    if(S.wave===0){// sine
-      vIn=S.ampl*Math.sin(w*t);
-      var h=cir.H(S.comps,w);var mag=Math.sqrt(h[0]*h[0]+h[1]*h[1]);var ph=Math.atan2(h[1],h[0]);
-      vOut=S.ampl*mag*Math.sin(w*t+ph);
-    }else{// Fourier
-      var nH=31;
-      for(var k=0;k<nH;k++){
-        var nn=2*k+1,wn=nn*w,an;
-        if(S.wave===1)an=8*S.ampl/(nn*nn*PI*PI)*((k%2===0)?1:-1);// triangle
-        else an=4*S.ampl/(nn*PI);// square
-        vIn+=an*Math.sin(wn*t);
-        var h=cir.H(S.comps,wn);var mag=Math.sqrt(h[0]*h[0]+h[1]*h[1]);var ph=Math.atan2(h[1],h[0]);
-        vOut+=an*mag*Math.sin(wn*t+ph);
-      }
-    }
-    // Clipping for op-amp
-    if(cir.dcOut)vOut+=cir.dcOut(S.comps);
-    if(cir.vsat){vOut=Math.max(-cir.vsat,Math.min(cir.vsat,vOut))}
-    ve.push(vIn);vs.push(vOut);
-  }
-
+  // Signaux
+  var cir=curCircuit(),d=periode(cir,S.comps,{f:S.freq,a:S.ampl,w:S.wave});
+  ctx.save();ctx.beginPath();ctx.rect(mx,my,gw,gh);ctx.clip();ctx.lineJoin='round';
   if(xy){
     ctx.strokeStyle='#6fb6ff';ctx.lineWidth=2.5;ctx.beginPath();
-    for(var n=0;n<N;n++){
-      var x=cxm+ve[n]/(nDivX/2*vDiv1)*gw/2,y=cy-vs[n]/(nDivY/2*vDiv)*gh/2;
-      x=Math.max(mx,Math.min(mx+gw,x));y=Math.max(my,Math.min(my+gh,y));
+    for(n=0;n<=d.N;n++){var q=n%d.N,x=cxm+d.ve[q]/(nDivX/2*vDiv1)*gw/2,y=cy-d.vs[q]/(nDivY/2*vDiv)*gh/2;
       if(n===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
-    ctx.stroke();
-    ctx.font='600 15px Barlow,sans-serif';ctx.textAlign='left';
-    ctx.fillStyle='#6fb6ff';ctx.fillText('XY, CH1 en X ('+fv(vDiv1)+'/div), CH2 en Y ('+fv(vDiv)+'/div)',mx+5,my+17);
+    ctx.stroke();ctx.restore();
+    ctx.font='600 15px Barlow,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillStyle='#6fb6ff';ctx.fillText('XY, CH1 en X ('+fv(vDiv1)+'/div), CH2 en Y ('+fv(vDiv)+'/div)',mx+5,my-13);
   }else{
-  // Draw Ve
-  ctx.strokeStyle='#ff8370';ctx.lineWidth=5;ctx.beginPath();
-  for(var n=0;n<N;n++){
-    var x=mx+n*gw/N,y=cy-ve[n]/(nDivY/2*vDiv1)*gh/2;
-    y=Math.max(my,Math.min(my+gh,y));
-    if(n===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
-  ctx.stroke();
-
-  // Draw Vs
-  ctx.strokeStyle='#6fb6ff';ctx.lineWidth=2.5;ctx.beginPath();
-  for(var n=0;n<N;n++){
-    var x=mx+n*gw/N,y=cy-vs[n]/(nDivY/2*vDiv)*gh/2;
-    y=Math.max(my,Math.min(my+gh,y));
-    if(n===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
-  ctx.stroke();
-
-  // Channel labels
-  ctx.font='600 15px Barlow,sans-serif';
-  ctx.fillStyle='#ff8370';ctx.textAlign='left';ctx.fillText('CH1 : ve'+(par?'  '+fv(vDiv1)+'/div':''),mx+5,my+17);
-  ctx.fillStyle='#6fb6ff';ctx.fillText('CH2 : vs'+(par?'  '+fv(vDiv)+'/div':''),mx+5,my+36);
+    var trace=function(a,c,l,k){ctx.strokeStyle=c;ctx.lineWidth=l;ctx.beginPath();var M=2000;
+      for(var n=0;n<=M;n++){var ph=n/M*nDivX*tDiv*S.freq;ph-=Math.floor(ph);
+        var x=mx+n*gw/M,y=cy-a[Math.floor(ph*d.N)%d.N]/(nDivY/2*k)*gh/2;
+        if(n===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()};
+    trace(d.ve,'#ff8370',5,vDiv1);trace(d.vs,'#6fb6ff',2.5,vDiv);ctx.restore();
+    ctx.font='600 15px Barlow,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillStyle='#ff8370';ctx.fillText('CH1 : '+(cir.cat==='tp2'?'ve':'e')+'  '+fv(vDiv1)+'/div',mx+5,my-13);
+    ctx.fillStyle='#6fb6ff';ctx.fillText('CH2 : '+(cir.cat==='tp2'?'vs':'s')+'  '+fv(vDiv)+'/div',mx+gw/2+5,my-13);
   }
 
-  // Update measurements
-  var h0=cir.H(S.comps,w);var gain=Math.sqrt(h0[0]*h0[0]+h0[1]*h0[1]);var phase=Math.atan2(h0[1],h0[0])*180/PI;
-  var gainDb=20*Math.log10(Math.max(1e-10,gain));
-  var sMax=Math.max.apply(null,vs),sMin=Math.min.apply(null,vs),sAmp,sMoy;
-  if(totalT>=1/S.freq){sAmp=(sMax-sMin)/2;sMoy=(sMax+sMin)/2}
-  else{sAmp=S.ampl*gain;if(cir.vsat&&sAmp>cir.vsat)sAmp=cir.vsat;sMoy=cir.dcOut?cir.dcOut(S.comps):0}
-  document.getElementById(measId||'measures').innerHTML=virg(
-    '<span><b>Gain</b> '+gain.toFixed(gain<1?3:2)+' ('+gainDb.toFixed(1)+' dB)</span>'+
-    '<span><b>Phase</b> '+phase.toFixed(1)+'°</span>'+
+  // Mesures automatiques
+  var sMax=Math.max.apply(null,d.vs),sMin=Math.min.apply(null,d.vs),fixe=sMax-sMin<1e-6;
+  if(cir.H){
+    var h0=cir.H(S.comps,TAU*S.freq),gain=Math.sqrt(h0[0]*h0[0]+h0[1]*h0[1]),moy=(sMax+sMin)/2;
+    document.getElementById(measId||'measures').innerHTML=moins(virg(
+      '<span><b>Gain</b> '+gain.toFixed(gain<1?3:2)+' ('+(20*Math.log10(Math.max(1e-10,gain))).toFixed(1)+' dB)</span>'+
+      '<span><b>Phase</b> '+(Math.atan2(h0[1],h0[0])*180/PI).toFixed(1)+'°</span>'+
+      '<span><b class="c1">CH1</b> amplitude '+S.ampl.toFixed(2)+' V</span>'+
+      '<span><b class="c3">CH2</b> amplitude '+((sMax-sMin)/2).toFixed(2)+' V'+(Math.abs(moy)>0.005?', moyenne '+moy.toFixed(2)+' V':'')+'</span>'+
+      (cir.vsat&&(sMax>=cir.vsat-1e-6||sMin<=-cir.vsat+1e-6)?'<span class="sat">Sortie saturée à ±'+cir.vsat+' V : réduisez l\'amplitude du GBF.</span>':'')));
+    return}
+  document.getElementById(measId||'measures').innerHTML=moins(virg(
+    '<span><b>Fréquence</b> '+fF(S.freq)+'</span>'+
     '<span><b class="c1">CH1</b> amplitude '+S.ampl.toFixed(2)+' V</span>'+
-    '<span><b class="c3">CH2</b> amplitude '+sAmp.toFixed(2)+' V'+(Math.abs(sMoy)>0.005?', moyenne '+sMoy.toFixed(2)+' V':'')+'</span>'+
-    (cir.vsat&&(sMax>=cir.vsat-1e-6||sMin<=-cir.vsat+1e-6)?'<span class="sat">Sortie saturée à ±'+cir.vsat+' V : réduisez l\'amplitude du GBF.</span>':''));
+    '<span><b class="c3">CH2</b> max. '+sMax.toFixed(1)+' V, min. '+sMin.toFixed(1)+' V</span>'))+
+    (fixe?'<span class="sat">La sortie ne bascule pas : e(t) n’atteint pas les seuils. Augmentez l’amplitude du GBF.</span>':'');
 }
+
+/* ============ EXPLORATION LIBRE ============ */
+function sbx(s){return sb(s).replace(/\bVsat\b/g,'V<sub>sat</sub>').replace(/\bVb([12])\b/g,'V<sub>b$1</sub>')}
+function buildCircuitSelect(cat){
+  document.querySelectorAll('#cat-tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cat===cat)});
+  var sel=document.getElementById('circuit-sel');sel.innerHTML='';
+  var idx=0;
+  CIRCUITS.forEach(function(c,i){
+    if(c.cat===cat){
+      var opt=document.createElement('option');opt.value=i;opt.textContent=c.name;
+      if(idx===0){opt.selected=true;S.ci=i}
+      sel.appendChild(opt);idx++}});
+  loadCircuit()}
+
+function loadCircuit(){
+  var cir=curCircuit();
+  if(cir.gbf){S.freq=cir.gbf.f;S.ampl=cir.gbf.a;S.wave=cir.gbf.w}S.xy=false;
+  document.getElementById('freq-sl').value=Math.round(logPos(S.freq,10,100000));
+  document.getElementById('ampl-sl').value=Math.round(logPos(S.ampl,0.1,10));
+  document.querySelectorAll('.wave-btns button').forEach(function(b){b.classList.toggle('active',parseInt(b.dataset.w)===S.wave)});
+  document.getElementById('formula-display').innerHTML=sbx(cir.formula);
+  var html='';S.comps={};
+  cir.comps.forEach(function(cp){
+    S.comps[cp.id]=cp.def;
+    html+='<div class="row"><label for="cs-'+cp.id+'">'+cp.name.replace(' (boîte à décades)','')+'</label><output id="cv-'+cp.id+'">'+moins(virg(cp.fmt(cp.def)))+'</output>'+
+      '<input type="range" id="cs-'+cp.id+'" min="0" max="1000" value="'+posDe(cp,cp.def)+'"></div>'});
+  document.getElementById('comp-controls').innerHTML=sb(html)||'<p>Aucun composant à régler dans ce montage.</p>';
+  cir.comps.forEach(function(cp){
+    document.getElementById('cs-'+cp.id).addEventListener('input',function(e){
+      S.comps[cp.id]=valDe(cp,e.target.value);
+      document.getElementById('cv-'+cp.id).textContent=moins(virg(cp.fmt(S.comps[cp.id])));
+      updateAll()})});
+  autoScale()}
+function posDe(cp,v){return Math.round(cp.log?logPos(v,cp.min,cp.max):(v-cp.min)/(cp.max-cp.min)*1000)}
+function valDe(cp,p){p=parseInt(p);return cp.log?+logMap(p,cp.min,cp.max).toPrecision(3):cp.min+p/1000*(cp.max-cp.min)}
+
+function updateAll(){
+  if(P.mode!=='explore')return;
+  var cir=curCircuit();
+  document.getElementById('circuit-info').innerHTML=sbx(moins(virg(cir.info(S.comps))));
+  drawSchem(document.getElementById('schem-cv'),cir);
+  document.querySelector('#mode-explore [data-sym]').hidden=/^(rc-|rlc-|m1$)/.test(cir.schem);
+  drawOsc();
+  document.getElementById('bode').hidden=!cir.H;if(cir.H)drawBode();
+  document.getElementById('tdiv-val').textContent=fT(S.tDivs[S.tdi]);
+  document.getElementById('vdiv1-val').textContent=virg(S.vDivs[S.vdi1])+' V';
+  document.getElementById('vdiv-val').textContent=virg(S.vDivs[S.vdi])+' V';
+  document.getElementById('xy-btn').classList.toggle('active',S.xy);document.getElementById('xy-btn').setAttribute('aria-pressed',S.xy);
+  document.getElementById('freq-val').textContent=fF(S.freq);
+  document.getElementById('ampl-val').textContent=fV(S.ampl)}
+
+function calibre(list,x){for(var i=0;i<list.length;i++)if(list[i]>=x*0.999)return i;return list.length-1}
+function autoScale(){
+  var cir=curCircuit();
+  if(cir.H){ // comme dans le TP2 : 2,5 périodes, même calibre sur les deux voies
+    var h=cir.H(S.comps,TAU*S.freq),gain=Math.sqrt(h[0]*h[0]+h[1]*h[1]),dc=cir.dcOut?Math.abs(cir.dcOut(S.comps)):0;
+    S.tdi=calibre(S.tDivs,2.5/S.freq/10);
+    S.vdi=S.vdi1=calibre(S.vDivs,Math.max(S.ampl,Math.min(S.ampl*gain+dc,cir.vsat||1e9))*1.3/4);
+    updateAll();return}
+  S.tdi=calibre(S.tDivs,2/S.freq/10);S.vdi=calibre(S.vDivs,VSAT*1.1/4);S.vdi1=calibre(S.vDivs,S.ampl/(S.xy?5:4));
+  updateAll()}
+
+function borne(l,i){return Math.max(0,Math.min(l.length-1,i))}
+function stepTDiv(d){S.tdi=borne(S.tDivs,S.tdi+d);updateAll()}
+function stepVDiv(d){S.vdi=borne(S.vDivs,S.vdi+d);updateAll()}
+function stepV1Div(d){S.vdi1=borne(S.vDivs,S.vdi1+d);updateAll()}
+function toggleXY(){S.xy=!S.xy;updateAll()}
 
 /* ============ BODE DIAGRAM ============ */
 function drawBode(){
@@ -662,77 +765,6 @@ function drawBode(){
   ctx.fillStyle='#f1f1ee';ctx.font='500 13px Barlow,sans-serif';ctx.textAlign='center';
   ctx.fillText('f = '+fF(S.freq),Math.max(mx+40,Math.min(mx+gw-40,xf)),my-8);
 }
-
-/* ============ UI ============ */
-function buildCircuitSelect(cat){
-  document.querySelectorAll('#cat-tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cat===cat)});
-  var sel=document.getElementById('circuit-sel');sel.innerHTML='';
-  var idx=0;
-  CIRCUITS.forEach(function(c,i){
-    if(c.cat===cat){
-      var opt=document.createElement('option');opt.value=i;opt.textContent=c.xname||c.name;
-      if(idx===0){opt.selected=true;S.ci=i}
-      sel.appendChild(opt);idx++}});
-  loadCircuit()}
-
-function loadCircuit(){
-  var cir=curCircuit();
-  if(cir.gbf){S.freq=cir.gbf.f;S.ampl=cir.gbf.a;S.wave=cir.gbf.w;
-    document.getElementById('freq-sl').value=Math.round(logPos(S.freq,10,100000));
-    document.getElementById('ampl-sl').value=Math.round(logPos(S.ampl,0.1,10));
-    document.querySelectorAll('.wave-btns button').forEach(function(b){b.classList.toggle('active',parseInt(b.dataset.w)===S.wave)})}
-
-  document.getElementById('formula-display').innerHTML=sb(cir.formula);
-  // Build component controls
-  var html='';
-  S.comps={};
-  cir.comps.forEach(function(cp){
-    S.comps[cp.id]=cp.def;
-    var slVal=cp.log?logPos(cp.def,cp.min,cp.max):((cp.def-cp.min)/(cp.max-cp.min)*1000);
-    html+='<div class="row"><label for="cs-'+cp.id+'">'+cp.name.replace(' (boîte à décades)','')+'</label>';
-    html+='<output id="cv-'+cp.id+'">'+virg(cp.fmt(cp.def))+'</output>';
-    html+='<input type="range" id="cs-'+cp.id+'" min="0" max="1000" value="'+Math.round(slVal)+'" data-cid="'+cp.id+'"></div>';
-  });
-  document.getElementById('comp-controls').innerHTML=sb(html)||'<p>Aucun composant à régler dans ce montage.</p>';
-  // Event listeners
-  cir.comps.forEach(function(cp){
-    document.getElementById('cs-'+cp.id).addEventListener('input',function(e){
-      var v=parseInt(e.target.value);
-      S.comps[cp.id]=cp.log?logMap(v,cp.min,cp.max):(cp.min+v/1000*(cp.max-cp.min));
-      document.getElementById('cv-'+cp.id).textContent=virg(cp.fmt(S.comps[cp.id]));
-      updateAll()})});
-  // Info
-  document.getElementById('circuit-info').innerHTML=sb(virg(cir.info(S.comps)));
-  autoScale();
-  updateAll()}
-
-function updateAll(){
-  if(typeof P!=='undefined'&&P.mode!=='explore')return;
-  var cir=curCircuit();
-  document.getElementById('circuit-info').innerHTML=sb(virg(cir.info(S.comps)));
-  document.querySelector('#mode-explore [data-sym]').hidden=!/^(inv2|noninv2|integ|diff|suiv|m2|somm)$/.test(cir.schem);drawSchem(document.getElementById('schem-cv'),cir);
-  drawOsc();drawBode();
-  document.getElementById('tdiv-val').textContent=fT(S.tDivs[S.tdi]);
-  document.getElementById('vdiv-val').textContent=virg(S.vDivs[S.vdi])+' V';
-  document.getElementById('freq-val').textContent=fF(S.freq);
-  document.getElementById('ampl-val').textContent=virg(S.ampl.toFixed(2))+' V'}
-
-function autoScale(){
-  // Auto T/div: show ~2.5 periods
-  var period=1/S.freq,target=period*2.5/10;
-  for(var i=0;i<S.tDivs.length;i++){if(S.tDivs[i]>=target){S.tdi=i;break}}
-  if(S.tdi>=S.tDivs.length)S.tdi=S.tDivs.length-1;
-  // Auto V/div
-  var cir=curCircuit(),h=cir.H(S.comps,TAU*S.freq);
-  var gain=Math.sqrt(h[0]*h[0]+h[1]*h[1]);
-  var vmax=Math.max(S.ampl,S.ampl*gain+(cir.dcOut?Math.abs(cir.dcOut(S.comps)):0))*1.3;
-  var target2=vmax/4;
-  for(var i=0;i<S.vDivs.length;i++){if(S.vDivs[i]>=target2){S.vdi=i;break}}
-  if(S.vdi>=S.vDivs.length)S.vdi=S.vDivs.length-1;
-  updateAll()}
-
-function stepTDiv(d){S.tdi=Math.max(0,Math.min(S.tDivs.length-1,S.tdi+d));updateAll()}
-function stepVDiv(d){S.vdi=Math.max(0,Math.min(S.vDivs.length-1,S.vdi+d));updateAll()}
 
 /* ============ TP2 : PARCOURS GUIDÉ ============ */
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -846,18 +878,23 @@ function gate(i){if(i<=1)return P.id?true:i===0;if(!predOk())return'Faites d\'ab
 
 function setMode(m){P.mode=m;document.body.className='m-'+m;
   [['mode-parcours','parcours'],['mode-explore','explore'],['doc-montages','montages'],['doc-tl081','tl081']].forEach(function(x){document.getElementById(x[0]).hidden=(x[1]!==m)});
-  document.querySelectorAll('#modes button').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.m||b.dataset.doc)===m)});}
+  document.querySelectorAll('#modes button').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.m||b.dataset.doc)===m)})}
 var DOCS={montages:1,tl081:1};
 /* Ouvrir une fiche : on retient la page quittée pour la retrouver telle quelle au retour, saisies comprises */
-function openDoc(d){if(!DOCS[P.mode])P.ret={h:location.hash.slice(1),m:P.mode,y:window.scrollY};
-  setMode(d);window.scrollTo(0,0);if(location.hash!=='#'+d)location.hash=d}
+function openDoc(d){if(!DOCS[P.mode])P.ret={h:P.h,m:P.mode,y:window.scrollY};
+  setMode(d);window.scrollTo(0,0);if(P.h!==d)aller(d)}
 
+/* La page retient elle-même où elle en est (P.h) : dans un aperçu intégré, l'adresse n'est pas modifiable */
+P.h=location.hash.slice(1);
+function adresse(h){P.h=h.replace('#','');try{history.replaceState(null,'',h)}catch(e){}}
+function aller(h){P.h=h;try{history.pushState(null,'','#'+h)}catch(e){}route()}
 function route(){
-  var h=location.hash.slice(1),was=P.mode,ret=P.ret;
+  var h=P.h,was=P.mode,ret=P.ret;
   if(DOCS[h]){setMode(h);window.scrollTo(0,0);return}
   P.ret=null;
   if(DOCS[was]&&ret&&ret.h===h){setMode(ret.m);if(ret.m==='explore')updateAll();else if(P.step===3&&P.id&&h!=='recap')drawOsc('p-osc','p-meas');window.scrollTo(0,ret.y);return}
-  if(h==='exploration'){setMode('explore');var ci=S.ci;buildCircuitSelect(CIRCUITS[ci].cat);if(String(ci)!==document.getElementById('circuit-sel').value){document.getElementById('circuit-sel').value=String(ci);S.ci=ci;loadCircuit()}return}
+  if(h==='exploration'){setMode('explore');var ci=S.ci;if(CIRCUITS[ci].x)ci=cidOf(CIRCUITS[ci].x); // montage du parcours : circuit équivalent
+    buildCircuitSelect(CIRCUITS[ci].cat);document.getElementById('circuit-sel').value=String(ci);S.ci=ci;loadCircuit();return}
   setMode('parcours');
   if(h==='recap'){renderRecap();return}
   var id=null;CIRCUITS.forEach(function(c){if(c.hash===h)id=c.id});
@@ -868,11 +905,11 @@ function route(){
 
 function openMontage(id,step){
   P.id=id;S.ci=cidOf(id);loadCircuit();P.step=step||1;S.tdi=TP2[id].osc[0];S.vdi=TP2[id].osc[1];S.vdi1=TP2[id].osc.length>2?TP2[id].osc[2]:TP2[id].osc[1];S.xy=false;
-  var cir=curCircuit();try{history.replaceState(null,'','#'+cir.hash)}catch(e){}
+  var cir=curCircuit();adresse('#'+cir.hash)
   renderParcours()}
 
 function goStep(i){var g=gate(i);if(g!==true)return;P.step=i;
-  if(i===0){P.id=null;try{history.replaceState(null,'','#tp2')}catch(e){}}
+  if(i===0){P.id=null;adresse('#tp2')}
   renderParcours();window.scrollTo(0,0)}
 
 function stepbar(){
@@ -911,13 +948,13 @@ function schemCard(cir,d){var min=LS.get('tp2-schem-min',false);
 function panelMontage(){
   return '<h2>Montages du TP2</h2><p style="max-width:75ch">Suivez les montages dans l\'ordre du TP. Pour chacun : <b>prévoir</b> le résultat, <b>câbler</b> nœud par nœud, <b>mesurer</b> avec les réglages conseillés, puis <b>contrôler</b> l\'écart.</p>'+
    '<div class="mlist">'+ORDER.map(function(id,k){var c=CIRCUITS[cidOf(id)],d=TP2[id],done=LS.get('tp2-done-'+id,false);
-    return '<button class="mcard" data-open="'+id+'"><span class="mhead"><span class="mnum">'+(k+1)+'</span><b>'+esc(c.name)+'</b>'+(done?'<span class="st ok">Contrôlé</span>':'')+'</span><svg class="sch" viewBox="28 0 550 345" aria-hidden="true">'+AOP.svg(c.schem,null)+'</svg><span>'+esc(d.short)+'</span></button>'}).join('')+'</div><div class="pact"><a class="pbtn" href="#recap">Récapitulatif imprimable</a>'+
+    return '<button class="mcard" data-open="'+id+'"><span class="mhead"><span class="mnum">'+(k+1)+'</span><b>'+esc(c.name)+'</b>'+(done?'<span class="st ok">Contrôlé</span>':'')+'</span><svg class="sch" viewBox="28 0 550 345" aria-hidden="true">'+AOP.svg(c.schem,null,1)+'</svg><span>'+esc(d.short)+'</span></button>'}).join('')+'</div><div class="pact"><a class="pbtn" href="#recap">Récapitulatif imprimable</a>'+
    '<button class="pbtn red" id="rz-btn">Remise à zéro</button>'+
    '<span class="ask" id="rz-ask" hidden>Effacer toutes les prévisions, cases et mesures ?'+
    '<button class="pbtn red main" id="rz-yes">Oui, tout effacer</button> <button class="pbtn" id="rz-no">Annuler</button></span></div>'}
 function resetAll(){
   try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('tp2-')===0)ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)})}catch(e){}
-  P.id=null;P.step=0;S.xy=false;try{history.replaceState(null,'','#tp2')}catch(e){}
+  P.id=null;P.step=0;S.xy=false;adresse('#tp2')
   renderParcours();window.scrollTo(0,0)}
 function bindMontage(){
   var b=document.getElementById('rz-btn');if(!b)return;var ask=document.getElementById('rz-ask');
@@ -1066,7 +1103,7 @@ function renderRecap(){
     h+='<div class="tn">Tolérance '+r.tol+' %'+(d.R.length?(r.allMeas?', résistances mesurées':', résistances nominales'):'')+'.'+(r.suspect?' <b>Écart nul sur toutes les grandeurs : à vérifier.</b>':'')+'</div>';
     h+='<div class="tn">Visa de l\'enseignant : ________________________</div></div>'});
   el.innerHTML=sb(h)+'</div></div>';window.scrollTo(0,0);
-  document.getElementById('rc-back').addEventListener('click',function(){location.hash=P.id?CIRCUITS[cidOf(P.id)].hash:'tp2'});
+  document.getElementById('rc-back').addEventListener('click',function(){aller(P.id?CIRCUITS[cidOf(P.id)].hash:'tp2')});
   document.getElementById('rc-print').addEventListener('click',function(){window.print()});
   el.querySelectorAll('[data-who]').forEach(function(i){i.addEventListener('input',function(){var w=LS.get('tp2-who',{});w[i.dataset.who]=i.value;LS.set('tp2-who',w)})})}
 
@@ -1075,8 +1112,6 @@ window.addEventListener('DOMContentLoaded',function(){
   // Category tabs
   document.querySelectorAll('#cat-tabs button').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('#cat-tabs button').forEach(function(b){b.classList.remove('active')});
-      btn.classList.add('active');
       buildCircuitSelect(btn.dataset.cat)})});
 
   // Circuit selector
@@ -1100,20 +1135,22 @@ window.addEventListener('DOMContentLoaded',function(){
   // Modes : parcours guidé / exploration libre
   document.querySelectorAll('#modes [data-m]').forEach(function(btn){
     btn.addEventListener('click',function(){
-      if(DOCS[P.mode]&&P.ret&&P.ret.m===btn.dataset.m){location.hash=P.ret.h||'tp2';return}
-      if(btn.dataset.m==='explore'){try{history.replaceState(null,'','#exploration')}catch(e){}}
-      else{try{history.replaceState(null,'',P.id?'#'+CIRCUITS[cidOf(P.id)].hash:'#tp2')}catch(e){}}
+      if(DOCS[P.mode]&&P.ret&&P.ret.m===btn.dataset.m){aller(P.ret.h||'tp2');return}
+      if(btn.dataset.m==='explore'){adresse('#exploration')}
+      else{adresse(P.id?'#'+CIRCUITS[cidOf(P.id)].hash:'#tp2')}
       route()})});
   AOP.iec(LS.get('tp2-sym',true));symLabel();
+  if(DOCS[P.h]||P.h==='exploration')adresse('#tp2'); // l'appli s'ouvre toujours sur le parcours
   route();
-  window.addEventListener('hashchange',route);
+  window.addEventListener('hashchange',function(){P.h=location.hash.slice(1);route()});
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
+    if(a.dataset.ex){S.ci=cidOf(a.dataset.ex);P.ret=null}aller(a.getAttribute('href').slice(1))});
 
   // Fiches : principaux montages, brochage et TL081
   document.getElementById('dip').innerHTML=AOP.dip();document.getElementById('pins').innerHTML=AOP.pins();document.getElementById('specs').innerHTML=AOP.specs();
   document.getElementById('fiche').innerHTML=AOP.fiche();
-  document.addEventListener('click',function(e){var b=e.target.closest('[data-doc]'),x=e.target.closest('[data-ex]'),s=e.target.closest('[data-sym]');
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-doc]'),s=e.target.closest('[data-sym]');
     if(b)openDoc(b.dataset.doc);
-    if(x){S.ci=cidOf(x.dataset.ex);P.ret=null}
     if(s){AOP.iec(!AOP.iec());LS.set('tp2-sym',AOP.iec());symLabel();document.getElementById('fiche').innerHTML=AOP.fiche();
       var el=document.getElementById(P.mode==='explore'?'schem-cv':'p-schem');if(el)drawSchem(el,curCircuit())}});
   // Les graduations sont redessinées une fois la police chargée
