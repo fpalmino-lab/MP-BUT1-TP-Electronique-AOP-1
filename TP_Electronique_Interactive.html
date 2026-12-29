@@ -60,6 +60,7 @@ svg .body{fill:var(--sheet)}
 .dash{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:7 6}
 .sch .mutt{fill:var(--mut)}
 .tag circle{fill:var(--ink)}.sch .tag text{fill:var(--sheet);font-weight:600;font-size:17px}
+#mode-explore .tag{display:none}
 .short{color:var(--mut);font-size:15px;margin:4px 0 0}
 .schem-sticky{position:sticky;top:12px;z-index:5}
 .tn{margin:0 0 8px}.tbl-wrap+.tn,.tbl-wrap+div>.tn{margin-top:10px}
@@ -187,7 +188,7 @@ footer.sign{max-width:1272px;margin:auto;color:var(--mut);font-size:14px;text-al
 <div id="mode-parcours"></div>
 <div id="mode-explore" hidden>
  <div class="band"><div class="w">
-  <nav id="cat-tabs" aria-label="Famille de circuits"><button data-cat="tp2">Montages du TP2</button><button data-cat="opamp">Autres montages</button><button data-cat="passive">Filtres passifs</button></nav>
+  <nav id="cat-tabs" aria-label="Famille de circuits"><button data-cat="aop">Montages à AOP</button><button data-cat="passive">Filtres passifs</button></nav>
   <div class="stage even">
    <section class="sheet"><div class="hd"><select class="big" id="circuit-sel" aria-label="Circuit"></select><button class="link" data-sym></button></div>
     <svg class="sch" id="schem-cv" viewBox="28 0 550 345" role="img" aria-label="Schéma du circuit"></svg></section>
@@ -286,32 +287,15 @@ var CIRCUITS = [
    info:function(c){var f0=1/(TAU*Math.sqrt(c.L*c.C)),Q=Math.sqrt(c.L/c.C)/c.R;return'f₀ = '+fF(f0)+'  Q = '+Q.toFixed(2)},
    schem:'rlc-notch'},
 
-  /* ---- OP-AMP ---- */
-  {id:'integ',name:'Intégrateur',cat:'opamp',
-   formula:'H(jω) = −1 / (jR₁Cω)',
-   comps:[{id:'R1',name:'R₁',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
-          {id:'C',name:'C',min:1e-9,max:1e-6,def:10e-9,unit:'F',fmt:fC,log:1}],
-   H:function(c,w){var x=c.R1*c.C*w;if(x<1e-6)x=1e-6;return[0,1/x]},
-   info:function(c){return'fc (gain=1) = '+fF(1/(TAU*c.R1*c.C))},
-   vsat:13,schem:'integ'},
-
-  {id:'diff',name:'Dérivateur',cat:'opamp',
-   formula:'H(jω) = −jR₂Cω',
-   comps:[{id:'R2',name:'R₂',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
-          {id:'C',name:'C',min:1e-9,max:1e-6,def:10e-9,unit:'F',fmt:fC,log:1}],
-   H:function(c,w){var x=c.R2*c.C*w;return[0,-x]},
-   info:function(c){return'fc (gain=1) = '+fF(1/(TAU*c.R2*c.C))},
-   vsat:13,schem:'diff'},
-
   /* ---- TP2 (guide étudiant) ---- */
-  {id:'tp2-suiv',name:'I.1 Suiveur',cat:'tp2',hash:'tp2-suiveur',
+  {id:'tp2-suiv',name:'I.1 Suiveur',xname:'Suiveur',cat:'aop',hash:'tp2-suiveur',
    formula:'s = e   (V+ = V−, gain 1)',
    comps:[],
    H:function(){return[1,0]},
    info:function(){return'Gain = 1 (0 dB), s(t) en phase avec e(t)'},
    vsat:13.5,schem:'suiv',gbf:{f:60,a:2,w:1}},
 
-  {id:'tp2-m1',name:'I.2 Montage 1 : GBF sur Rc (sans suiveur)',cat:'tp2',hash:'tp2-montage-1',
+  {id:'tp2-m1',name:'I.2 Montage 1 : GBF sur Rc (sans suiveur)',xname:'GBF chargé par Rc, sans suiveur',cat:'aop',hash:'tp2-montage-1',
    formula:'s = e₀ × Rc / (Rc + Rg)   (CH1 = e₀ à vide)',
    comps:[{id:'Rg',name:'Rg (GBF)',min:10,max:1000,def:50,unit:'Ω',fmt:fR,log:1},
           {id:'Rc',name:'Rc',min:10,max:1e4,def:100,unit:'Ω',fmt:fR,log:1}],
@@ -319,7 +303,7 @@ var CIRCUITS = [
    info:function(c){return'Diviseur : s/e₀ = '+(c.Rc/(c.Rc+c.Rg)).toFixed(3)+' ; chute dans Rg = '+(S.ampl*c.Rg/(c.Rc+c.Rg)).toFixed(2)+' V'},
    schem:'m1',gbf:{f:60,a:2,w:1}},
 
-  {id:'tp2-m2',name:'I.2 Montage 2 : suiveur entre GBF et Rc',cat:'tp2',hash:'tp2-montage-2',
+  {id:'tp2-m2',name:'I.2 Montage 2 : suiveur entre GBF et Rc',xname:'Suiveur entre GBF et Rc',cat:'aop',hash:'tp2-montage-2',
    formula:'s = e₀   (le GBF ne débite pas, l\'AOp fournit le courant)',
    comps:[{id:'Rg',name:'Rg (GBF)',min:10,max:1000,def:50,unit:'Ω',fmt:fR,log:1},
           {id:'Rc',name:'Rc',min:10,max:1e4,def:100,unit:'Ω',fmt:fR,log:1}],
@@ -327,7 +311,7 @@ var CIRCUITS = [
    info:function(c){var i=S.ampl/c.Rc*1000;return'Courant crête dans Rc = '+i.toFixed(1)+' mA, fourni par l\'AOp'+(i>20?' (proche ou au-delà du maximum du TL081)':'')},
    vsat:13.5,schem:'m2',gbf:{f:60,a:2,w:1}},
 
-  {id:'tp2-inv',name:'II Inverseur',cat:'tp2',hash:'tp2-inverseur',
+  {id:'tp2-inv',name:'II Inverseur',xname:'Inverseur',cat:'aop',hash:'tp2-inverseur',
    formula:'s = −(R₂/R₁) × e',
    comps:[{id:'R1',name:'R₁',min:100,max:1e5,def:4700,unit:'Ω',fmt:fR,log:1},
           {id:'R2',name:'R₂ (boîte à décades)',min:100,max:1e6,def:47000,unit:'Ω',fmt:fR,log:1}],
@@ -335,7 +319,7 @@ var CIRCUITS = [
    info:function(c){var g=c.R2/c.R1;return'Gain = −'+g.toFixed(2)+' ('+(20*Math.log10(g)).toFixed(1)+' dB) ; saturation pour ê > '+(13.5/g).toFixed(2)+' V'},
    vsat:13.5,schem:'inv2',gbf:{f:100,a:0.5,w:0}},
 
-  {id:'tp2-noninv',name:'III Non inverseur',cat:'tp2',hash:'tp2-non-inverseur',
+  {id:'tp2-noninv',name:'III Non inverseur',xname:'Non inverseur',cat:'aop',hash:'tp2-non-inverseur',
    formula:'s = (1 + R₂/R₁) × e',
    comps:[{id:'R1',name:'R₁',min:100,max:1e5,def:4700,unit:'Ω',fmt:fR,log:1},
           {id:'R2',name:'R₂ (boîte à décades)',min:100,max:1e6,def:47000,unit:'Ω',fmt:fR,log:1}],
@@ -343,7 +327,7 @@ var CIRCUITS = [
    info:function(c){var g=1+c.R2/c.R1;return'Gain = '+g.toFixed(2)+' ('+(20*Math.log10(g)).toFixed(1)+' dB) ; saturation pour ê > '+(13.5/g).toFixed(2)+' V'},
    vsat:13.5,schem:'noninv2',gbf:{f:100,a:0.5,w:0}},
 
-  {id:'tp2-somm',name:'IV Sommateur non inverseur',cat:'tp2',hash:'tp2-sommateur',
+  {id:'tp2-somm',name:'IV Sommateur non inverseur',xname:'Sommateur non inverseur',cat:'aop',hash:'tp2-sommateur',
    formula:'s = (1 + R₄/R₃) × (R₂·V₁ + R₁·V₂)/(R₁ + R₂)  → V₁ + V₂ si R₁=R₂ et R₃=R₄',
    comps:[{id:'R1',name:'R₁',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
           {id:'R2',name:'R₂',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
@@ -353,11 +337,28 @@ var CIRCUITS = [
    H:function(c){return[(1+c.R4/c.R3)*c.R2/(c.R1+c.R2),0]},
    dcOut:function(c){return(1+c.R4/c.R3)*c.R1/(c.R1+c.R2)*c.V2},
    info:function(c){return'V₁ = e(t) du GBF ; valeur moyenne de s = '+((1+c.R4/c.R3)*c.R1/(c.R1+c.R2)*c.V2).toFixed(2)+' V'},
-   vsat:13.5,schem:'somm',gbf:{f:100,a:1,w:0}}
+   vsat:13.5,schem:'somm',gbf:{f:100,a:1,w:0}},
+
+  /* ---- OP-AMP ---- */
+  {id:'integ',name:'Intégrateur',cat:'aop',
+   formula:'H(jω) = −1 / (jR₁Cω)',
+   comps:[{id:'R1',name:'R₁',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
+          {id:'C',name:'C',min:1e-9,max:1e-6,def:10e-9,unit:'F',fmt:fC,log:1}],
+   H:function(c,w){var x=c.R1*c.C*w;if(x<1e-6)x=1e-6;return[0,1/x]},
+   info:function(c){return'fc (gain=1) = '+fF(1/(TAU*c.R1*c.C))},
+   vsat:13,schem:'integ'},
+
+  {id:'diff',name:'Dérivateur',cat:'aop',
+   formula:'H(jω) = −jR₂Cω',
+   comps:[{id:'R2',name:'R₂',min:1000,max:1e5,def:10000,unit:'Ω',fmt:fR,log:1},
+          {id:'C',name:'C',min:1e-9,max:1e-6,def:10e-9,unit:'F',fmt:fC,log:1}],
+   H:function(c,w){var x=c.R2*c.C*w;return[0,-x]},
+   info:function(c){return'fc (gain=1) = '+fF(1/(TAU*c.R2*c.C))},
+   vsat:13,schem:'diff'}
 ];
 
 /* ============ STATE ============ */
-var S={ci:CIRCUITS.findIndex(function(c){return c.cat==='tp2'}),freq:1000,ampl:2,wave:0,
+var S={ci:CIRCUITS.findIndex(function(c){return c.cat==='aop'}),freq:1000,ampl:2,wave:0,
   tDivs:[0.00001,0.00002,0.00005,0.0001,0.0002,0.0005,0.001,0.002,0.005,0.01,0.02,0.05],
   vDivs:[0.1,0.2,0.5,1,2,5,10,20],
   tdi:6,vdi:4,vdi1:4,xy:false,comps:{}};
@@ -669,7 +670,7 @@ function buildCircuitSelect(cat){
   var idx=0;
   CIRCUITS.forEach(function(c,i){
     if(c.cat===cat){
-      var opt=document.createElement('option');opt.value=i;opt.textContent=c.name;
+      var opt=document.createElement('option');opt.value=i;opt.textContent=c.xname||c.name;
       if(idx===0){opt.selected=true;S.ci=i}
       sel.appendChild(opt);idx++}});
   loadCircuit()}
@@ -688,7 +689,7 @@ function loadCircuit(){
   cir.comps.forEach(function(cp){
     S.comps[cp.id]=cp.def;
     var slVal=cp.log?logPos(cp.def,cp.min,cp.max):((cp.def-cp.min)/(cp.max-cp.min)*1000);
-    html+='<div class="row"><label for="cs-'+cp.id+'">'+cp.name+'</label>';
+    html+='<div class="row"><label for="cs-'+cp.id+'">'+cp.name.replace(' (boîte à décades)','')+'</label>';
     html+='<output id="cv-'+cp.id+'">'+virg(cp.fmt(cp.def))+'</output>';
     html+='<input type="range" id="cs-'+cp.id+'" min="0" max="1000" value="'+Math.round(slVal)+'" data-cid="'+cp.id+'"></div>';
   });
