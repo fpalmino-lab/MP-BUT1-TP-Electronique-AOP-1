@@ -1,5 +1,5 @@
-# MP-BUT1-TP-Electronique-AOP-1
+# MP-BUT1-TP2-Electronique-AOP
 
-## [▶ Ouvrir le TP interactif](https://fpalmino-lab.github.io/MP-BUT1-TP-Electronique-AOP-1/)
+## [▶ Ouvrir le TP interactif](https://fpalmino-lab.github.io/MP-BUT1-TP2-Electronique-AOP/)
 
-https://fpalmino-lab.github.io/MP-BUT1-TP-Electronique-AOP-1/
+https://fpalmino-lab.github.io/MP-BUT1-TP2-Electronique-AOP/
